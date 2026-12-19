@@ -97,6 +97,7 @@ h1 {
 .dock button { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 12px; }
 .dock .sep { width: 1px; align-self: stretch; margin: 4px 0; background: rgba(255,255,255,.7); }
 .dock [hidden] { display: none; }
+.dock .pending { opacity: 0; }
 .dock .pop { animation: dockPop .45s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes dockPop { from { opacity: 0; transform: translateY(18px) scale(.5); } }
 @media (prefers-reduced-motion: reduce) { .dock .pop { animation: none; } }
@@ -141,11 +142,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
 .lights > *:hover { filter: brightness(1.08); }
 .lights > *:focus-visible { outline-offset: 2px; }
 .win[hidden] { display: none; }
-.win.pop-out { animation: popOut .28s cubic-bezier(.5, 0, .9, .5) forwards; transform-origin: 50% 100%; }
-.win.pop-in { animation: popIn .42s cubic-bezier(.2, 1.2, .4, 1); transform-origin: 50% 100%; }
-@keyframes popOut { to { opacity: 0; transform: translateY(40px) scale(.82); } }
-@keyframes popIn { from { opacity: 0; transform: translateY(40px) scale(.82); } }
-@media (prefers-reduced-motion: reduce) { .win.pop-out, .win.pop-in { animation: none; } }
 .win-body { padding: 12px; }
 .win-stage { border: 3px solid #1b1b1f; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 #1b1b1f; background: #f4f6ff; }
 .win-stage canvas { display: block; width: 100%; }
@@ -224,18 +220,55 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var sep = document.getElementById("dock-sep");
   function sync() { sep.hidden = document.querySelectorAll(".dock button:not([hidden])[data-app]").length === 0; }
+  var EASE = "cubic-bezier(.45, 0, .2, 1)", busy = false;
+  function wins() { return Array.prototype.filter.call(document.querySelectorAll(".win"), function (w) { return !w.hidden; }); }
+  function rects(list) { return list.map(function (w) { return w.getBoundingClientRect(); }); }
+  // Windows below the one that moved glide to their new spot instead of jumping.
+  function glide(list, before, delay) {
+    list.forEach(function (w, i) {
+      var dy = before[i].top - w.getBoundingClientRect().top;
+      if (Math.abs(dy) > 1) w.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 650, delay: delay, easing: EASE, fill: "backwards" });
+    });
+  }
+  // Puts the dock where it will rest, so the icon's position can be measured even if the dock was hidden.
+  function settleDock() {
+    dock.style.transition = "none"; dock.classList.remove("away"); void dock.offsetWidth; dock.style.transition = "";
+  }
   function stow(app) {
     var w = document.getElementById("win-" + app), d = document.getElementById("dock-" + app);
-    if (w.hidden) return;
-    function done() { w.hidden = true; w.classList.remove("pop-out"); d.hidden = false; d.classList.remove("pop"); void d.offsetWidth; d.classList.add("pop"); sync(); dock.classList.remove("away"); }
-    if (reduce) { done(); return; }
-    w.classList.add("pop-out"); setTimeout(done, 280);
+    if (w.hidden || busy) return;
+    var others = wins().filter(function (x) { return x !== w; }), before = rects(others);
+    settleDock();
+    d.hidden = false; d.classList.add("pending"); sep.hidden = false;
+    var from = w.getBoundingClientRect(), to = d.getBoundingClientRect();
+    function finish() {
+      w.hidden = true; d.classList.remove("pending"); d.classList.remove("pop"); void d.offsetWidth; d.classList.add("pop");
+      glide(others, before, 0);
+    }
+    if (reduce) { finish(); return; }
+    busy = true;
+    var a = w.animate([
+      { transform: "none", opacity: 1 },
+      { transform: "translate(" + (to.left - from.left) + "px," + (to.top - from.top) + "px) scale(" + (to.width / from.width) + "," + (to.height / from.height) + ")", opacity: 0.15 }
+    ], { duration: 700, easing: EASE, fill: "forwards" });
+    w.style.transformOrigin = "0 0";
+    a.onfinish = function () { a.cancel(); w.style.transformOrigin = ""; finish(); busy = false; };
   }
   function unstow(app) {
     var w = document.getElementById("win-" + app), d = document.getElementById("dock-" + app);
-    d.hidden = true; sync(); w.hidden = false;
-    if (!reduce) { w.classList.remove("pop-in"); void w.offsetWidth; w.classList.add("pop-in"); }
-    w.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    if (!w.hidden || busy) return;
+    var others = wins(), before = rects(others);
+    var from = d.getBoundingClientRect();
+    w.hidden = false; d.hidden = true; sep.hidden = document.querySelectorAll(".dock button:not([hidden])[data-app]").length === 0;
+    var to = w.getBoundingClientRect();
+    glide(others, before, 0);
+    if (reduce) return;
+    busy = true; w.style.transformOrigin = "0 0";
+    var a = w.animate([
+      { transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + (from.width / to.width) + "," + (from.height / to.height) + ")", opacity: 0.15 },
+      { transform: "none", opacity: 1 }
+    ], { duration: 650, easing: EASE });
+    a.onfinish = function () { w.style.transformOrigin = ""; busy = false; };
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
     b.addEventListener("click", function () { stow(b.closest(".win").dataset.app); });
