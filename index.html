@@ -95,6 +95,53 @@ nav a:active img { transform: scale(.96); }
 nav a:hover { color: #0a4fb0; }
 a:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { nav img { transition: none; } nav a:hover img, nav a:active img { transform: none; } }
+
+/* ColorCoded demo launcher + popup window */
+.app-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 22px 8px 10px; border-radius: 999px;
+  font: inherit; font-size: clamp(1rem, 3.8vw, 1.1875rem); font-weight: 600; color: #0b2a55;
+  cursor: pointer;
+}
+.app-btn img { width: 44px; height: 44px; border-radius: 11px; display: block; box-shadow: 0 2px 6px rgba(0,30,90,.35); }
+.app-btn:hover { color: #0a4fb0; }
+.app-btn:active { transform: translateY(1px); }
+dialog.win {
+  width: min(780px, calc(100vw - 24px)); max-height: calc(100svh - 24px);
+  padding: 0; border: 0; border-radius: 14px; overflow: hidden; color: #0b2a55;
+  background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(226,240,255,.92));
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(10,60,140,.55), 0 24px 70px rgba(0,30,90,.6);
+}
+dialog.win::backdrop { background: rgba(4,30,80,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.win-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 10px 8px 14px;
+  background: linear-gradient(180deg, #e9f4ff, #b9d8f7);
+  border-bottom: 1px solid rgba(10,60,140,.4);
+  font-size: 0.9375rem; font-weight: 700;
+}
+.win-x {
+  width: 46px; height: 24px; border-radius: 7px; border: 1px solid #5c0d0a; cursor: pointer; padding: 0;
+  background: linear-gradient(180deg, #ff9d8f 0%, #e5432f 48%, #c2220f 52%, #e8604a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  color: #fff; font: 700 15px/1 "Hind", sans-serif; text-shadow: 0 1px 1px rgba(80,0,0,.6);
+}
+.win-x:hover { filter: brightness(1.12); }
+.win-body { padding: 12px 12px 14px; }
+.win-stage { border: 3px solid #1b1b1f; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 #1b1b1f; background: #f4f6ff; }
+.win-stage canvas { display: block; width: 100%; }
+.win-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.win-row .ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-weight: 700; font-size: 0.9375rem; color: #fff; text-decoration: none; cursor: pointer;
+  padding: 8px 18px; border-radius: 999px; border: 1px solid #0a3d8f;
+  background: linear-gradient(180deg, #8cc4ff 0%, #2f86e6 50%, #1769cf 52%, #3d9bf5 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 5px rgba(0,40,100,.35);
+  text-shadow: 0 1px 1px rgba(0,30,90,.5);
+}
+.btn.alt { color: #0b2a55; border-color: rgba(10,60,140,.5); text-shadow: none; background: linear-gradient(180deg, #fff, #cfe3f8); }
+.btn:hover { filter: brightness(1.06); }
+.win-note { margin: 10px 2px 0; font-size: 0.875rem; font-weight: 600; color: #35537f; }
 </style>
 </head>
 <body>
@@ -103,6 +150,7 @@ a:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 4px; }
   <header>
     <h1>Braden Boucher</h1>
     <p class="what glass">Photonics and optical engineering<br>iOS and web development</p>
+    <button type="button" id="open-demo" class="app-btn glass"><img src="/images/icon-colorcoded.png" width="44" height="44" alt="">ColorCoded Music demo</button>
   </header>
   <nav class="glass" aria-label="Contact">
     <a href="https://www.linkedin.com/in/bradenboucher"><img src="/images/icon-linkedin.png" width="256" height="256" alt="">LinkedIn</a>
@@ -111,5 +159,25 @@ a:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 4px; }
     <a href="tel:+19787611851"><img src="/images/icon-phone.png" width="256" height="256" alt="">Phone</a>
   </nav>
 </div>
+
+<dialog id="demo" class="win" aria-labelledby="demo-title">
+  <div class="win-bar">
+    <span id="demo-title">ColorCoded Music</span>
+    <button type="button" id="demo-close" class="win-x" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="win-body">
+    <div class="win-stage"><canvas id="demo-canvas" role="img" aria-label="Colored notes falling onto a piano keyboard, from the Play tab of the ColorCoded Music iOS app"></canvas></div>
+    <div class="win-row">
+      <div class="ctl">
+        <button type="button" id="demo-restart" class="btn alt" aria-label="Restart">&#8634;</button>
+        <button type="button" id="demo-play" class="btn alt" aria-pressed="true">Pause</button>
+        <button type="button" id="demo-tempo" class="btn alt" aria-pressed="false">Half tempo</button>
+      </div>
+      <a class="btn" href="https://color-coded.app" target="_blank" rel="noopener">Visit color-coded.app</a>
+    </div>
+    <p class="win-note">Play turns a scanned page of sheet music into falling notes in the same seven colors. This is the opening of Burgm&uuml;ller&rsquo;s Arabesque.</p>
+  </div>
+</dialog>
+<script src="/demo.js" defer></script>
 </body>
 </html>
