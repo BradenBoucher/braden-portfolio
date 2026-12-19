@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/cleo", "destination": "/#research", "permanent": true },
+    { "source": "/sensors", "destination": "/#research", "permanent": true },
+    { "source": "/presentations", "destination": "/#talks", "permanent": true },
+    { "source": "/experience", "destination": "/#experience", "permanent": true },
+    { "source": "/workspace", "destination": "/#built", "permanent": true },
+    { "source": "/historylegends", "destination": "/#built", "permanent": true },
+    { "source": "/stockflow", "destination": "/#built", "permanent": true }
+  ]
+}

@@ -1,38 +1,13 @@
-# Braden Boucher — Portfolio Site
+# bradenboucher.com
 
-## Setup (all from terminal)
+Static site: one `index.html`, no build step. Hosted on Vercel; DNS on Namecheap BasicDNS.
 
-### 1. Unzip and enter the project
-```bash
-unzip braden-portfolio.zip -d braden-portfolio
-cd braden-portfolio
-```
+- `index.html` – the whole page: markup, styles, and the interferometer-mesh hero script
+- `fonts/` – self-hosted Archivo and Source Serif 4 (variable, SIL OFL)
+- `images/` – photos, paper thumbnails, `og.png` social preview
+- `docs/` – CV and paper PDFs (`Boucher_CV.pdf` is what the site links to)
+- `vercel.json` – redirects old subpage URLs (/cleo, /experience, …) to sections
 
-### 2. Init git repo
-```bash
-git init
-git add .
-git commit -m "Initial portfolio site"
-```
+Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
-### 3. Create GitHub repo and push
-```bash
-# Create repo on GitHub (install gh CLI if needed: brew install gh)
-gh repo create braden-portfolio --public --source=. --push
-```
-
-### 4. Deploy to Vercel
-```bash
-# Install Vercel CLI if needed: npm i -g vercel
-vercel
-# Follow the prompts — it'll auto-detect static site
-# For production: vercel --prod
-```
-
-### 5. Custom domain (optional)
-```bash
-vercel domains add yourdomain.com
-# Then point your DNS A record to 76.76.21.21
-```
-
-That's it — live site in ~2 minutes.
+Update the CV by replacing `docs/Boucher_CV.pdf` (keep the name).
