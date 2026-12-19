@@ -145,7 +145,7 @@
 
   function sizeCanvas() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = wrap.clientWidth; H = Math.round(Math.max(240, Math.min(340, W * 0.46)));
+    W = wrap.clientWidth; H = Math.round(Math.max(240, Math.min(300, W * 0.42)));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -54,7 +54,7 @@ body {
   min-height: 100vh; min-height: 100svh;
   display: flex; flex-direction: column; align-items: center;
   gap: clamp(22px, 4vh, 34px);
-  padding: clamp(48px, 9vh, 88px) 16px calc(clamp(100px, 16vh, 140px) + env(safe-area-inset-bottom));
+  padding: clamp(44px, 8vh, 80px) 16px calc(clamp(84px, 13vh, 110px) + env(safe-area-inset-bottom));
 }
 header { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 h1 {
@@ -70,20 +70,22 @@ h1 {
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .what {
-  margin: 0; padding: 14px 32px 10px; border-radius: 26px;
-  font-size: clamp(1.125rem, 4.4vw, 1.625rem); line-height: 1.35; font-weight: 600;
+  margin: 0; padding: 10px 26px; border-radius: 999px;
+  font-size: clamp(1rem, 3.9vw, 1.25rem); line-height: 1.4; font-weight: 600;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.36));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(10,60,140,.2), 0 8px 22px rgba(0,40,100,.22);
 }
 /* Dock: fixed at the bottom, drops away on scroll down, pops back on any scroll up. */
 .dock {
-  position: fixed; left: 50%; bottom: calc(clamp(10px, 2.4vh, 20px) + env(safe-area-inset-bottom)); z-index: 5;
-  display: flex; align-items: flex-start; justify-content: center;
-  gap: clamp(4px, 2vw, 16px);
-  padding: clamp(8px, 2vw, 12px) clamp(10px, 3vw, 20px) clamp(6px, 1.6vw, 9px);
-  border-radius: clamp(18px, 4.5vw, 26px);
-  background: linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.16));
-  border: 1px solid rgba(255,255,255,.7);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25), 0 0 0 1px rgba(10,60,140,.22), 0 10px 26px rgba(0,40,100,.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  position: fixed; left: 50%; bottom: calc(clamp(10px, 2.2vh, 18px) + env(safe-area-inset-bottom)); z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(8px, 2.6vw, 14px);
+  padding: clamp(7px, 1.8vw, 9px) clamp(12px, 3vw, 18px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.14));
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 18px rgba(0,40,100,.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
   transform: translate(-50%, 0);
   transition: transform .5s cubic-bezier(.2, 1.25, .4, 1), visibility 0s;
 }
@@ -91,20 +93,13 @@ h1 {
   transform: translate(-50%, calc(100% + 48px)); visibility: hidden;
   transition: transform .32s cubic-bezier(.5, 0, .9, .4), visibility 0s .32s;
 }
-.dock a {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  min-width: clamp(46px, 13.5vw, 68px);
-  color: #0b2a55; text-decoration: none;
-  font-size: clamp(0.75rem, 3vw, 0.875rem); font-weight: 600;
-  border-radius: 12px;
-}
+.dock a { display: block; border-radius: 50%; line-height: 0; }
 .dock img {
-  width: clamp(42px, 11.5vw, 60px); height: auto; aspect-ratio: 1; display: block;
+  width: clamp(38px, 10.5vw, 48px); height: auto; aspect-ratio: 1; display: block;
   transition: transform .18s ease;
 }
 .dock a:hover img { transform: translateY(-3px) scale(1.06); }
 .dock a:active img { transform: scale(.96); }
-.dock a:hover { color: #0a4fb0; }
 a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .dock, .dock.away { transition: none; }
@@ -176,7 +171,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
         </div>
         <a class="btn" href="https://color-coded.app" target="_blank" rel="noopener">Visit color-coded.app</a>
       </div>
-      <p class="win-note">My iOS app. Play turns a scanned page of sheet music into falling notes in the same seven colors. This is the opening of Burgm&uuml;ller&rsquo;s Arabesque.</p>
+      <p class="win-note">My iOS app. Falling notes from the opening of Burgm&uuml;ller&rsquo;s Arabesque.</p>
     </div>
   </section>
 
@@ -191,10 +186,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
 </div>
 
 <nav class="dock" id="dock" aria-label="Contact">
-  <a href="https://www.linkedin.com/in/bradenboucher"><img src="/images/icon-linkedin.png" width="256" height="256" alt="">LinkedIn</a>
-  <a href="https://github.com/BradenBoucher"><img src="/images/icon-github.png" width="256" height="256" alt="">GitHub</a>
-  <a href="mailto:braden@chrisboucher.net"><img src="/images/icon-email.png" width="256" height="256" alt="">Email</a>
-  <a href="tel:+19787611851"><img src="/images/icon-phone.png" width="256" height="256" alt="">Phone</a>
+  <a href="https://www.linkedin.com/in/bradenboucher" aria-label="LinkedIn" title="LinkedIn"><img src="/images/icon-linkedin.png" width="256" height="256" alt=""></a>
+  <a href="https://github.com/BradenBoucher" aria-label="GitHub" title="GitHub"><img src="/images/icon-github.png" width="256" height="256" alt=""></a>
+  <a href="mailto:braden@chrisboucher.net" aria-label="Email" title="Email"><img src="/images/icon-email.png" width="256" height="256" alt=""></a>
+  <a href="tel:+19787611851" aria-label="Phone" title="Phone"><img src="/images/icon-phone.png" width="256" height="256" alt=""></a>
 </nav>
 <script src="/demo.js" defer></script>
 <script>
