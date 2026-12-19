@@ -1,11 +1,39 @@
 {
   "redirects": [
-    { "source": "/cleo", "destination": "/#research", "permanent": true },
-    { "source": "/sensors", "destination": "/#research", "permanent": true },
-    { "source": "/presentations", "destination": "/#talks", "permanent": true },
-    { "source": "/experience", "destination": "/#experience", "permanent": true },
-    { "source": "/workspace", "destination": "/#built", "permanent": true },
-    { "source": "/historylegends", "destination": "/#built", "permanent": true },
-    { "source": "/stockflow", "destination": "/#built", "permanent": true }
+    {
+      "source": "/cleo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sensors",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/presentations",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/experience",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/workspace",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/historylegends",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/stockflow",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }

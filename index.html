@@ -4,33 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Braden Boucher</title>
-<meta name="description" content="Photonics research scientist at MITRE designing photonic integrated circuits for optical computing and sensing. MS ECE at Northeastern. Builds iOS and web apps.">
+<meta name="description" content="Braden Boucher. Photonics and optical engineering. iOS and web development.">
 <meta property="og:title" content="Braden Boucher">
-<meta property="og:description" content="Photonics research scientist at MITRE designing photonic integrated circuits for optical computing and sensing.">
+<meta property="og:description" content="Photonics and optical engineering. iOS and web development.">
 <meta property="og:image" content="https://www.bradenboucher.com/images/og.png">
 <meta property="og:url" content="https://www.bradenboucher.com/">
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Braden Boucher">
-<meta name="twitter:description" content="Photonics research scientist at MITRE designing photonic integrated circuits for optical computing and sensing.">
+<meta name="twitter:description" content="Photonics and optical engineering. iOS and web development.">
 <meta name="twitter:image" content="https://www.bradenboucher.com/images/og.png">
-<meta name="theme-color" content="#EBEEF0">
+<meta name="theme-color" content="#0a56c8">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hind-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/images/bg-aero.jpg" as="image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Braden Boucher",
   "url": "https://www.bradenboucher.com/",
-  "jobTitle": "Photonics Research Scientist",
-  "worksFor": { "@type": "Organization", "name": "The MITRE Corporation" },
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Bridgewater State University" }
-  ],
-  "affiliation": { "@type": "CollegeOrUniversity", "name": "Northeastern University" },
   "sameAs": [
     "https://github.com/BradenBoucher",
     "https://www.linkedin.com/in/bradenboucher"
@@ -38,868 +32,84 @@
 }
 </script>
 <style>
-@font-face {
-  font-family: "Archivo";
-  src: url("/fonts/archivo.woff2") format("woff2-variations"), url("/fonts/archivo.woff2") format("woff2");
-  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/source-serif-4.woff2") format("woff2-variations"), url("/fonts/source-serif-4.woff2") format("woff2");
-  font-weight: 200 900; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/source-serif-4-italic.woff2") format("woff2-variations"), url("/fonts/source-serif-4-italic.woff2") format("woff2");
-  font-weight: 200 900; font-style: italic; font-display: swap;
-}
-
-/* Tokens
-   wafer   page ground, the cool grey of a bare silicon wafer under room light
-   paper   raised surfaces (tables, figure mats)
-   ink     text and drawn lines
-   graphite secondary text
-   trace   idle waveguides and rules
-   hair    hairlines
-   beam    light, and only light: pulses, live links, focus  (HeNe 633 nm red) */
-:root {
-  --wafer: #EBEEF0;
-  --paper: #F7F8F9;
-  --ink: #0F2131;
-  --graphite: #4A5864;
-  --trace: #9AA7B1;
-  --hair: #CCD3D9;
-  --beam: #E3342B;
-  --beam-ink: #B3241D;
-  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Source Serif", Georgia, "Times New Roman", serif;
-  --wrap: 1180px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --label-col: 200px;
-}
+@font-face { font-family: "Hind"; src: url("/fonts/hind-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Hind"; src: url("/fonts/hind-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html, body { height: 100%; }
 body {
   margin: 0;
-  background: var(--wafer);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.125rem;          /* 18px */
-  line-height: 1.6;
-  font-optical-sizing: auto;
+  font-family: "Hind", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #0b2a55;
+  background: #2f86e6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--trace); }
-a:hover { color: var(--beam-ink); text-decoration-color: var(--beam); }
-:focus-visible { outline: 2px solid var(--beam); outline-offset: 3px; border-radius: 2px; }
-p { margin: 0 0 1em; }
-h1, h2, h3 { margin: 0; font-family: var(--sans); font-weight: 650; letter-spacing: -0.005em; }
-
-.skip { position: absolute; left: -9999px; top: 0; }
-.skip:focus { left: var(--gutter); top: 12px; background: var(--paper); padding: 8px 12px; z-index: 10; }
-
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-
-/* ── Top bar ─────────────────────────────────────────── */
-.top {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
-  padding: 22px 0 0;
-  font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%;
+/* Wallpaper sits on its own fixed layer so it always fills the screen,
+   including on phones where background-attachment: fixed is unreliable. */
+.wallpaper {
+  position: fixed; inset: 0; z-index: -1;
+  background: #2f86e6 url("/images/bg-aero.jpg") center bottom / cover no-repeat;
 }
-.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.top a { text-decoration: none; color: var(--graphite); }
-.top a:hover { color: var(--beam-ink); }
-.top .cv { color: var(--ink); text-decoration: underline; text-decoration-color: var(--trace); }
-
-/* ── Hero ────────────────────────────────────────────── */
-.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 6vw, 72px); }
-.hero-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: end;
-  margin-bottom: clamp(36px, 5vw, 64px);
+.page {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 40px;
+  padding: clamp(56px, 12vh, 104px) 20px clamp(20px, 5vh, 44px);
 }
-.name {
-  font-family: var(--sans);
-  font-weight: 780;
-  font-stretch: 66%;
-  font-size: clamp(4.25rem, 22vw, 9.25rem);
-  line-height: 0.84;
-  letter-spacing: -0.012em;
-  margin: 0 0 0 -0.04em;
+header { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(6,40,110,.8), 0 6px 18px rgba(0,30,90,.6);
 }
-.name span { display: block; }
-.intro {
-  display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: start;
-  max-width: 36rem;
-  padding-bottom: 0.4rem;
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.64));
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(10,60,140,.35), 0 14px 34px rgba(0,40,100,.4);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-.intro img {
-  width: 84px; height: 84px; object-fit: cover;
-  border: 1px solid var(--hair);
-  filter: grayscale(0.15);
+.what {
+  margin: 0; padding: 14px 32px 10px; border-radius: 26px;
+  font-size: clamp(1.125rem, 4.4vw, 1.625rem); line-height: 1.35; font-weight: 600;
 }
-.intro p { font-size: 1.1875rem; line-height: 1.55; margin: 0 0 0.75em; }
-.intro p.sub { font-size: 1rem; color: var(--graphite); margin: 0; }
-
-/* Mesh figure */
-.mesh-fig { margin: 0; position: relative; }
-.mesh-stage { position: relative; height: 340px; }
-.mesh-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* reticle crop marks */
-.mesh-stage::before, .mesh-stage::after,
-.mesh-marks::before, .mesh-marks::after {
-  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
-  border-color: var(--ink); border-style: solid; border-width: 0;
+nav {
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: clamp(8px, 3vw, 26px);
+  padding: clamp(14px, 3.5vw, 24px) clamp(14px, 4.5vw, 36px) clamp(10px, 2.5vw, 16px);
+  border-radius: clamp(24px, 6vw, 36px);
 }
-.mesh-stage::before { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
-.mesh-stage::after  { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
-.mesh-marks::before { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
-.mesh-marks::after  { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
-.mesh-marks { position: absolute; inset: 0; pointer-events: none; }
-.ps {
-  position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px;
-  background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 3px;
+nav a {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  min-width: clamp(64px, 19vw, 104px);
+  color: #0b2a55; text-decoration: none;
+  font-size: clamp(0.875rem, 3.4vw, 1.0625rem); font-weight: 600;
+  border-radius: 14px;
 }
-.ps:focus-visible { outline-offset: 0; }
-.mesh-fig figcaption {
-  font-family: var(--sans); font-size: 0.875rem; font-stretch: 92%; line-height: 1.45;
-  color: var(--graphite); margin-top: 12px; max-width: 40rem;
+nav img {
+  width: clamp(60px, 17vw, 92px); height: auto; aspect-ratio: 1; display: block;
+  transition: transform .18s ease;
 }
-.mesh-fig figcaption button {
-  font: inherit; color: var(--ink); background: none; border: 0; padding: 0;
-  text-decoration: underline; text-decoration-color: var(--trace); text-underline-offset: 0.18em; cursor: pointer;
-}
-.mesh-fig figcaption button:hover { color: var(--beam-ink); text-decoration-color: var(--beam); }
-
-/* ── Sections ────────────────────────────────────────── */
-.sec {
-  display: grid;
-  grid-template-columns: var(--label-col) minmax(0, 1fr);
-  gap: 24px clamp(24px, 4vw, 56px);
-  border-top: 1px solid var(--ink);
-  padding: 28px 0 clamp(56px, 7vw, 88px);
-}
-.sec > h2 {
-  font-size: 1.0625rem; font-weight: 680; font-stretch: 90%;
-  position: sticky; top: 24px; align-self: start;
-}
-.sec-body { max-width: 50rem; }
-.lede { font-size: 1.25rem; line-height: 1.5; margin-bottom: 1.4em; }
-.muted { color: var(--graphite); }
-
-h3 { font-size: 1.375rem; font-stretch: 88%; line-height: 1.2; margin-bottom: 6px; }
-.where { font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%; color: var(--graphite); margin-bottom: 12px; }
-
-.links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%; margin-top: 4px; }
-.links a { color: var(--ink); }
-
-/* Now */
-.now { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
-.now p { font-size: 1.0625rem; }
-
-/* Publications */
-.pub { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 28px; padding: 0 0 40px; }
-.pub + .pub { border-top: 1px solid var(--hair); padding-top: 36px; }
-.pub .thumb { align-self: start; border: 1px solid var(--hair); background: var(--paper); }
-.pub .thumb img { width: 100%; aspect-ratio: 132 / 171; object-fit: cover; object-position: top; }
-.pub .role { font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%; color: var(--graphite); margin-bottom: 4px; }
-.pub p { font-size: 1.0625rem; }
-
-/* datasheet table */
-.spec {
-  width: 100%; max-width: 32rem; border-collapse: collapse; margin: 4px 0 18px;
-  font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%;
-  font-variant-numeric: tabular-nums;
-}
-.spec caption { text-align: left; font-weight: 650; padding-bottom: 6px; }
-.spec th, .spec td { text-align: left; padding: 7px 0; border-top: 1px solid var(--hair); vertical-align: baseline; }
-.spec tr:last-child th, .spec tr:last-child td { border-bottom: 1px solid var(--hair); }
-.spec th { font-weight: 450; color: var(--graphite); padding-right: 24px; }
-.spec td { font-weight: 600; text-align: right; white-space: nowrap; }
-
-/* Talks */
-.talks { margin-top: 8px; }
-.talks h3 { font-size: 1.125rem; margin-bottom: 10px; }
-.talk-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
-.talk-list li {
-  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px;
-  padding: 12px 0; border-bottom: 1px solid var(--hair);
-}
-.talk-list time { font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%; color: var(--graphite); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.talk-list .t { display: block; font-size: 1.0625rem; line-height: 1.4; }
-.talk-list .v { display: block; font-family: var(--sans); font-size: 0.875rem; font-stretch: 92%; color: var(--graphite); margin-top: 2px; }
-
-.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 36px 0 0; }
-.strip figure { margin: 0; }
-.strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.strip figcaption { font-family: var(--sans); font-size: 0.8125rem; font-stretch: 92%; color: var(--graphite); margin-top: 6px; line-height: 1.35; }
-
-/* Built */
-.feature { margin-bottom: 48px; }
-.feature-head { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
-.feature-head img { width: 56px; height: 56px; border-radius: 13px; }
-.feature-head h3 { margin: 0; }
-.feature-head .where { margin: 2px 0 0; }
-.feature figure { margin: 6px 0 18px; border: 1px solid var(--hair); background: #fff; }
-.feature figure img { width: 100%; }
-.feature figcaption { font-family: var(--sans); font-size: 0.8125rem; font-stretch: 92%; color: var(--graphite); padding: 8px 12px; border-top: 1px solid var(--hair); background: var(--paper); }
-.feature p { font-size: 1.0625rem; }
-
-.proj-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
-.proj-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 28px; padding: 20px 0; border-bottom: 1px solid var(--hair); }
-.proj-list h3 { font-size: 1.1875rem; margin: 0; }
-.proj-list .stack { font-family: var(--sans); font-size: 0.8125rem; font-stretch: 92%; color: var(--graphite); margin-top: 4px; line-height: 1.4; }
-.proj-list p { font-size: 1.0625rem; margin: 0 0 6px; }
-
-/* Experience */
-.xp { list-style: none; margin: 0; padding: 0; }
-.xp li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 0 0 28px; }
-.xp li + li { border-top: 1px solid var(--hair); padding-top: 24px; }
-.xp .dates { font-family: var(--sans); font-size: 0.9375rem; font-stretch: 92%; color: var(--graphite); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.xp h3 { font-size: 1.1875rem; margin-bottom: 2px; }
-.xp .where { margin-bottom: 8px; }
-.xp p { font-size: 1.0625rem; margin: 0; }
-
-.tools { margin-top: 12px; max-width: none; }
-.tools td { text-align: left; white-space: normal; font-weight: 500; }
-.tools th { width: 34%; }
-
-/* Contact */
-.contact .big {
-  font-family: var(--sans); font-weight: 720; font-stretch: 70%;
-  font-size: clamp(2rem, 5.2vw, 3.75rem); line-height: 1; letter-spacing: -0.005em;
-  display: inline-block; margin: 4px 0 22px; word-break: break-word;
-}
-.contact .links { font-size: 1rem; gap: 8px 28px; }
-
-footer {
-  border-top: 1px solid var(--hair);
-  padding: 20px 0 36px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  font-family: var(--sans); font-size: 0.8125rem; font-stretch: 92%; color: var(--graphite);
-}
-
-/* ── Responsive ──────────────────────────────────────── */
-@media (max-width: 980px) {
-  .hero-top { grid-template-columns: 1fr; align-items: start; gap: 28px; }
-  :root { --label-col: 1fr; }
-  .sec { grid-template-columns: 1fr; gap: 16px; }
-  .sec > h2 { position: static; }
-}
-@media (max-width: 680px) {
-  body { font-size: 1.0625rem; }
-  .top { flex-direction: column; gap: 8px; }
-  .top nav { gap: 16px; }
-  .intro { grid-template-columns: 64px 1fr; gap: 14px; }
-  .intro img { width: 64px; height: 64px; }
-  .intro p { font-size: 1.0625rem; }
-  .now { grid-template-columns: 1fr; gap: 20px; }
-  .pub { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
-  .talk-list li { grid-template-columns: 1fr; gap: 2px; }
-  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .strip figure:first-child { grid-column: 1 / -1; }
-  .proj-list li { grid-template-columns: 1fr; }
-  .xp li { grid-template-columns: 1fr; gap: 4px; }
-}
+nav a:hover img { transform: translateY(-4px) scale(1.05); }
+nav a:active img { transform: scale(.96); }
+nav a:hover { color: #0a4fb0; }
+a:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { nav img { transition: none; } nav a:hover img, nav a:active img { transform: none; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="wrap">
-  <header class="top">
-    <nav aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#experience">Experience</a>
-      <a href="#built">Built</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="cv" href="/docs/Boucher_CV.pdf">CV (PDF)</a>
+<div class="wallpaper" aria-hidden="true"></div>
+<div class="page">
+  <header>
+    <h1>Braden Boucher</h1>
+    <p class="what glass">Photonics and optical engineering<br>iOS and web development</p>
   </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="name">
-      <div class="hero-top">
-        <h1 class="name" id="name"><span>Braden</span><span>Boucher</span></h1>
-        <div class="intro">
-          <img src="/images/headshot.jpg" width="84" height="84" alt="Braden Boucher">
-          <div>
-            <p>I’m a photonics research scientist at MITRE, designing photonic integrated circuits for optical computing and sensing. Before that I characterized III-V lasers and photonic chips at Bridgewater State and Draper.</p>
-            <p class="sub">I also build software. My iOS app, ColorCoded, turns piano sheet music into color.</p>
-          </div>
-        </div>
-      </div>
-
-      <figure class="mesh-fig">
-        <div class="mesh-stage" id="mesh">
-          <canvas aria-hidden="true"></canvas>
-          <div class="mesh-marks"></div>
-        </div>
-        <figcaption>A programmable interferometer mesh, the kind of photonic circuit used to multiply matrices with light. Each square is a phase shifter: click one to reroute the laser. <button type="button" id="mesh-reset">Reset</button></figcaption>
-      </figure>
-    </section>
-
-
-    <section class="sec" id="research" aria-labelledby="research-h">
-      <h2 id="research-h">Research</h2>
-      <div class="sec-body">
-        <article class="pub">
-          <a class="thumb" href="/docs/cleo-2026.pdf" aria-label="Read the CLEO 2026 paper (PDF)"><img src="/images/cleo-2026-thumb.png" width="618" height="800" alt="" loading="lazy"></a>
-          <div>
-            <div class="role">First author, CLEO 2026</div>
-            <h3>Effect of Silver Epoxy Bonding of III-V Laser Dies on Silicon for LiDAR Applications</h3>
-            <div class="where">Conference on Lasers and Electro-Optics, Charlotte, NC, May 2026</div>
-            <p>We bonded micron-scale III-V laser dies to silicon with conductive silver epoxy and measured each die before and after bonding. Bonding cost less than one point of efficiency.</p>
-            <table class="spec">
-              <caption>Measured</caption>
-              <tr><th scope="row">Peak wall-plug efficiency</th><td>20%</td></tr>
-              <tr><th scope="row">Infrared output power</th><td>&gt;10 mW</td></tr>
-              <tr><th scope="row">Efficiency before / after bonding</th><td>14.9% / 14.2%</td></tr>
-            </table>
-            <div class="links"><a href="/docs/cleo-2026.pdf">Paper (PDF)</a></div>
-          </div>
-        </article>
-
-        <article class="pub">
-          <a class="thumb" href="https://doi.org/10.3390/s26010001" aria-label="Read the Sensors review"><img src="/images/sensors-lidar-review-thumb.png" width="618" height="800" alt="" loading="lazy"></a>
-          <div>
-            <div class="role">Second author, Sensors</div>
-            <h3>A Review of Solid-State LiDAR Principles and Metasurface-Based LiDAR Sensors</h3>
-            <div class="where">Sensors (MDPI), vol. 26, no. 1, 2026</div>
-            <p>A review of more than 100 papers on steering a laser beam with no moving parts: MEMS mirrors, optical phased arrays and metasurfaces, and how a metasurface shifts phase to set the deflection angle and field of view.</p>
-            <div class="links"><a href="https://doi.org/10.3390/s26010001">Journal page</a><a href="/docs/sensors-lidar-review.pdf">PDF</a></div>
-          </div>
-        </article>
-
-        <article class="pub">
-          <div class="thumb"><img src="/images/experience-cover.jpg" width="600" height="450" alt="Probe needle on a laser die emitting red light" loading="lazy" style="aspect-ratio:132/171;object-position:40% center"></div>
-          <div>
-            <div class="role">Honors thesis, Bridgewater State, 2026</div>
-            <h3>Optoelectronic Characterization of III-V Laser Dies and the Effect of Silver Epoxy Bonding on Silicon for LiDAR Applications</h3>
-            <div class="where">Advised by Dr. Elif Demirbas</div>
-            <p>Temperature-dependent IV, LIV and spectral measurements on DFB and Fabry-Perot laser dies, used to extract threshold current, characteristic temperature and wavelength drift before and after bonding. Supported by the Adrian Tinsley Grant.</p>
-          </div>
-        </article>
-
-        <div class="talks" id="talks">
-          <h3>Talks and posters</h3>
-          <ol class="talk-list" reversed>
-            <li><time datetime="2026-05">May 2026</time><div><span class="t">Effect of Silver Epoxy Bonding of III-V Laser Dies on Silicon for LiDAR Applications</span><span class="v">CLEO, Charlotte, NC</span></div></li>
-            <li><time datetime="2026-01">Jan 2026</time><div><span class="t">Temperature Dependent Optoelectronic Characterization of III-V Laser Dies on Silicon</span><span class="v">Harvard National Collegiate Research Conference, Cambridge, MA</span></div></li>
-            <li><time datetime="2026-01">Jan 2026</time><div><span class="t">Effect of Silver Epoxy Bonding of III-V Laser Dies on Silicon</span><span class="v">University of Arizona Winter School, Tucson, AZ</span></div></li>
-            <li><time datetime="2025-12">Dec 2025</time><div><span class="t">Lensed Fiber Coupling for Efficient Laser Diode Characterization</span><span class="v">Bridgewater State Mid-Year Symposium</span></div></li>
-            <li><time datetime="2025-04">Apr 2025</time><div><span class="t">Optoelectronic Characterization of III-V Laser Dies</span><span class="v">National Conference on Undergraduate Research, Pittsburgh, PA</span></div></li>
-            <li><time datetime="2024-04">Apr 2024</time><div><span class="t">Optoelectronic Characterization of III-V Laser Dies</span><span class="v">Massachusetts Undergraduate Research Conference, Amherst, MA</span></div></li>
-          </ol>
-          <div class="links" style="margin-top:14px"><a href="/docs/harvard-poster.pdf">Harvard poster (PDF)</a></div>
-        </div>
-
-        <div class="strip">
-          <figure><img src="/images/harvard-1.jpg" width="1023" height="670" alt="Braden standing beside his research poster at Harvard" loading="lazy"><figcaption>Harvard NCRC, January 2026</figcaption></figure>
-          <figure><img src="/images/arizona-1.jpg" width="1400" height="1050" alt="Braden presenting his silver epoxy bonding poster at the Arizona Winter School" loading="lazy"><figcaption>Arizona Winter School, January 2026</figcaption></figure>
-          <figure><img src="/images/ncur-1.jpg" width="1200" height="904" alt="Bridgewater State group at NCUR 2025 in Pittsburgh" loading="lazy"><figcaption>NCUR, Pittsburgh, April 2025</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="experience" aria-labelledby="experience-h">
-      <h2 id="experience-h">Experience</h2>
-      <div class="sec-body">
-        <ol class="xp" reversed>
-          <li>
-            <div class="dates">Jun 2026 – now</div>
-            <div><h3>Photonics Research Scientist</h3><div class="where">The MITRE Corporation, Bedford, MA</div>
-            <p>I design and simulate photonic integrated circuits with on-chip optical nonlinearities for energy-efficient optical computing, and model PIC architectures for magnetic-field sensing. The team builds photonics hardware for sensing, AI and quantum information.</p></div>
-          </li>
-          <li>
-            <div class="dates">Jan – Jun 2025</div>
-            <div><h3>Optics-Physics Sensor Engineering Co-op</h3><div class="where">Charles Stark Draper Laboratory</div>
-            <p>Built fiber and free-space test setups on the optical breadboard and characterized PIC structures (MZIs, edge couplers, spirals), with Python and MATLAB to pull device parameters out of the data.</p></div>
-          </li>
-          <li>
-            <div class="dates">Jan 2024 – May 2026</div>
-            <div><h3>Undergraduate Researcher</h3><div class="where">Bridgewater State University</div>
-            <p>Built probe and temperature-controlled setups and ran IV, LIV and spectral characterization of DFB and Fabry-Perot laser diodes. Led to the honors thesis, the CLEO paper and six talks.</p></div>
-          </li>
-          <li>
-            <div class="dates">Sep – Dec 2024</div>
-            <div><h3>Teaching Assistant, General Physics I</h3><div class="where">Bridgewater State University</div>
-            <p>Worked with students in class, taught sessions and held office hours.</p></div>
-          </li>
-          <li>
-            <div class="dates">Jan 2023 – Mar 2026</div>
-            <div><h3>Research Assistant, NSF grants</h3><div class="where">Bridgewater State University</div>
-            <p>Supported graduate students on PIC characterization and sustainable manufacturing projects, and wrote the Python that organized and analyzed their data.</p></div>
-          </li>
-        </ol>
-
-        <table class="spec tools">
-          <caption>Tools</caption>
-          <tr><th scope="row">Design and simulation</th><td>Ansys Lumerical, Tidy3D, Luceda Photonics, Fusion 360</td></tr>
-          <tr><th scope="row">Lab</th><td>Laser diode IV, LIV and spectral characterization; Class 3B and 4 lasers; optical spectrum analyzers; fiber splicing; die handling; cleanroom</td></tr>
-          <tr><th scope="row">Code</th><td>Python, MATLAB, LabVIEW, Swift and SwiftUI, React, Next.js, Firebase</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <section class="sec" id="built" aria-labelledby="built-h">
-      <h2 id="built-h">Built</h2>
-      <div class="sec-body">
-        <article class="feature">
-          <div class="feature-head">
-            <img src="/images/colorcoded-icon.png" width="96" height="96" alt="">
-            <div>
-              <h3>ColorCoded Music</h3>
-              <div class="where">iOS app</div>
-            </div>
-          </div>
-          <figure>
-            <img src="/images/colorcoded-arabesque.jpg" width="1600" height="876" alt="A page of Burgmüller’s Arabesque with every note colored by letter name and fingering numbers added" loading="lazy">
-            <figcaption>App output for Burgmüller’s Arabesque: every note colored by its letter name, with suggested fingerings.</figcaption>
-          </figure>
-          <p>Scan or import a page of piano music and ColorCoded colors every note by its letter name, adds fingering suggestions, and plays the piece back as falling notes you can follow. I trained the note detector myself: a YOLOX model that recognizes 45 kinds of music symbols and runs on the phone through Core ML.</p>
-          <div class="where">Swift and SwiftUI, Core ML, YOLOX, Firebase, StoreKit 2</div>
-          <div class="links"><a href="https://color-coded.app">color-coded.app</a></div>
-        </article>
-
-        <ul class="proj-list">
-          <li>
-            <div><h3>Photonics OS</h3><div class="stack">Tauri, React, Python, PyVISA</div></div>
-            <div><p>A local-first desktop app for laser-diode characterization labs. It drives lab instruments through PyVISA and serial, fiber amplifiers included, and keeps every measurement run on your own machine. Prototype, not public yet.</p></div>
-          </li>
-          <li>
-            <div><h3>Workspace</h3><div class="stack">Next.js, Firebase, Claude API</div></div>
-            <div><p>A canvas, a spreadsheet and an AI assistant in one place. Upload PDFs, CSVs and Word files, ask questions across them with hybrid search, and let the assistant edit the spreadsheet, with an undo for every change it makes.</p>
-            <div class="links"><a href="https://workspace-mvp.vercel.app">Open the demo</a><a href="mailto:braden@chrisboucher.net?subject=Workspace%20access">Ask for an account</a></div></div>
-          </li>
-          <li>
-            <div><h3>History Legends</h3><div class="stack">React, Vite, Firebase</div></div>
-            <div><p>An RPG for studying AP US History. You fight through 40 battles on a map by answering over 345 questions across all seven eras. I generated the sprite art with AI tools and cleaned it up with a Python pipeline.</p>
-            <div class="links"><a href="https://historylegends-80b84.web.app">Play it</a></div></div>
-          </li>
-          <li>
-            <div><h3>Optixlog</h3><div class="stack">Team project, 2025</div></div>
-            <div><p>A platform for logging, tracking and comparing photonic simulation runs, with dashboards for results and experiment history. Built with a small team.</p></div>
-          </li>
-          <li>
-            <div><h3>StockFlow</h3><div class="stack">React Native, Expo, Firebase</div></div>
-            <div><p>Barcode inventory for construction crews, on iOS and the web. Office and field see the same stock in real time, with roles for managers, supervisors and workers.</p>
-            <div class="links"><a href="https://stockflow-78ca0.web.app">Open the demo</a></div></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec" id="education" aria-labelledby="education-h">
-      <h2 id="education-h">Education</h2>
-      <div class="sec-body">
-        <ol class="xp" reversed>
-          <li>
-            <div class="dates">2026 – now</div>
-            <div><h3>MS, Electrical and Computer Engineering</h3><div class="where">Northeastern University</div>
-            <p>Gordon Institute of Engineering Leadership Fellow, taking the degree alongside my work at MITRE.</p></div>
-          </li>
-          <li>
-            <div class="dates">2022 – 2026</div>
-            <div><h3>BS, Photonics and Optical Engineering</h3><div class="where">Bridgewater State University</div>
-            <p>Honors thesis on III-V laser dies bonded to silicon. Vice president of BEAM, the university’s Optica student chapter, and co-founder of the men’s club volleyball team.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="sec contact" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
-      <div class="sec-body">
-        <a class="big" href="mailto:braden@chrisboucher.net">braden@chrisboucher.net</a>
-        <div class="links">
-          <a href="https://www.linkedin.com/in/bradenboucher">LinkedIn</a>
-          <a href="https://github.com/BradenBoucher">GitHub</a>
-          <a href="/docs/Boucher_CV.pdf">CV (PDF)</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© 2026 Braden Boucher</span>
-    <span>Lowell, Massachusetts</span>
-  </footer>
+  <nav class="glass" aria-label="Contact">
+    <a href="https://www.linkedin.com/in/bradenboucher"><img src="/images/icon-linkedin.png" width="256" height="256" alt="">LinkedIn</a>
+    <a href="https://github.com/BradenBoucher"><img src="/images/icon-github.png" width="256" height="256" alt="">GitHub</a>
+    <a href="mailto:braden@chrisboucher.net"><img src="/images/icon-email.png" width="256" height="256" alt="">Email</a>
+    <a href="tel:+19787611851"><img src="/images/icon-phone.png" width="256" height="256" alt="">Phone</a>
+  </nav>
 </div>
-
-<script>
-/* Programmable interferometer mesh (rectangular / Clements layout).
-   One laser feeds one input. Each MZI is a 50:50 coupler, a phase shifter on
-   the upper arm, and a second 50:50 coupler; its phase sets how much light
-   crosses to the other waveguide. Pulses travel left to right and split at
-   couplers; the waveguides glow with the steady-state power they carry. */
-(function () {
-  var stage = document.getElementById('mesh');
-  if (!stage) return;
-  var canvas = stage.querySelector('canvas');
-  var ctx = canvas.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Six waveguides on wide screens, four on phones (keeps the couplers readable)
-  var CONFIGS = {
-    wide:   { N: 6, COLS: 6, INPUT: 2, START: [0,2,1, 1,0, 2,1,0, 0,2, 1,0,2, 1,2] },
-    narrow: { N: 4, COLS: 4, INPUT: 1, START: [1,2, 0, 2,1, 0] }
-  };
-  var cfg = null, N, COLS, INPUT, START;
-  var STATES = [1, 0.5, 0];             // cross fraction: cross, split, bar
-  var STATE_NAMES = ['cross', 'split', 'bar'];
-
-  var buttons = [];
-  var css = getComputedStyle(document.documentElement);
-  var C = {
-    ink: css.getPropertyValue('--ink').trim() || '#0F2131',
-    trace: css.getPropertyValue('--trace').trim() || '#9AA7B1',
-    graphite: css.getPropertyValue('--graphite').trim() || '#4A5864',
-    beam: css.getPropertyValue('--beam').trim() || '#E3342B'
-  };
-
-  // MZI list: column c pairs rows (i, i+1) with i ≡ c (mod 2)
-  var mzis = [];
-  function useConfig(name) {
-    if (cfg === name) return false;
-    cfg = name;
-    var k = CONFIGS[name];
-    N = k.N; COLS = k.COLS; INPUT = k.INPUT; START = k.START;
-    mzis = [];
-    for (var c = 0; c < COLS; c++) {
-      for (var i = c % 2; i + 1 < N; i += 2) mzis.push({ col: c, top: i, k: mzis.length, state: 0 });
-    }
-    resetStates();
-    buttons.forEach(function (b) { b.remove(); });
-    buttons = [];
-    pulses = [];
-    return true;
-  }
-  function resetStates() { mzis.forEach(function (m, idx) { m.state = START[idx] % 3; }); }
-
-  var W = 0, H = 0, dpr = 1, L = {};
-
-  function layout() {
-    W = stage.getBoundingClientRect().width;
-    useConfig(W < 600 ? 'narrow' : 'wide');
-    L.padL = Math.max(52, W * 0.08);
-    L.padR = Math.max(64, W * 0.11);
-    L.colW = (W - L.padL - L.padR) / COLS;
-    L.rowGap = Math.max(24, Math.min(58, L.colW * 0.4));
-    var padY = Math.max(24, L.rowGap * 0.6);
-    L.y0 = padY;
-    H = Math.round(2 * padY + (N - 1) * L.rowGap);
-    stage.style.height = H + 'px';
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    L.gap = Math.max(3, L.rowGap * 0.11);
-    mzis.forEach(function (m) {
-      var x0 = L.padL + m.col * L.colW + L.colW * 0.06;
-      var x1 = L.padL + (m.col + 1) * L.colW - L.colW * 0.06;
-      var len = x1 - x0;
-      m.x0 = x0; m.x1 = x1; m.len = len;
-      m.c1 = x0 + 0.24 * len; m.c2 = x0 + 0.76 * len;
-      m.hx = x0 + 0.5 * len; m.hy = rowY(m.top);
-      m.hw = Math.max(12, len * 0.2); m.hh = Math.max(6, Math.min(10, L.rowGap * 0.17));
-    });
-    buildEvents();
-    placeButtons();
-    computePower();
-  }
-
-  function rowY(i) { return L.y0 + i * L.rowGap; }
-  function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
-  function bump(x, c, len) {
-    return smooth(c - 0.21 * len, c - 0.05 * len, x) * (1 - smooth(c + 0.05 * len, c + 0.21 * len, x));
-  }
-  // MZI that row i belongs to at horizontal position x (if any)
-  function mziAt(i, x) {
-    var c = Math.floor((x - L.padL) / L.colW);
-    if (c < 0 || c >= COLS) return null;
-    for (var k = 0; k < mzis.length; k++) {
-      var m = mzis[k];
-      if (m.col === c && (m.top === i || m.top + 1 === i)) return m;
-    }
-    return null;
-  }
-  function yAt(i, x) {
-    var y = rowY(i);
-    var m = mziAt(i, x);
-    if (!m) return y;
-    var g = Math.max(bump(x, m.c1, m.len), bump(x, m.c2, m.len));
-    var pull = (L.rowGap - L.gap) / 2 * g;
-    return m.top === i ? y + pull : y - pull;
-  }
-
-  // Per-row sorted events
-  var events = [];
-  function buildEvents() {
-    events = [];
-    for (var i = 0; i < N; i++) {
-      var ev = [];
-      mzis.forEach(function (m) {
-        if (m.top === i || m.top + 1 === i) {
-          ev.push({ x: m.c1, type: 'split', m: m });
-          ev.push({ x: m.c2, type: 'merge', m: m });
-        }
-      });
-      ev.sort(function (a, b) { return a.x - b.x; });
-      events.push(ev);
-    }
-  }
-  function nextEvent(row, x) {
-    var ev = events[row];
-    for (var j = 0; j < ev.length; j++) if (ev[j].x > x + 0.01) return j;
-    return ev.length;
-  }
-
-  // Steady-state power (incoherent) for the glow and the detectors
-  var segPower = [];   // segPower[col][row] power entering column col on row
-  var armPower = {};   // per MZI arm power
-  var outPower = [];
-  function computePower() {
-    var P = []; for (var i = 0; i < N; i++) P.push(i === INPUT ? 1 : 0);
-    segPower = [];
-    for (var c = 0; c < COLS; c++) {
-      segPower.push(P.slice());
-      var Q = P.slice();
-      mzis.forEach(function (m) {
-        if (m.col !== c) return;
-        var a = P[m.top], b = P[m.top + 1], s = STATES[m.state];
-        armPower[m.k] = (a + b) / 2;
-        Q[m.top] = a * (1 - s) + b * s;
-        Q[m.top + 1] = a * s + b * (1 - s);
-      });
-      P = Q;
-    }
-    outPower = P;
-  }
-
-  // Pulses
-  var pulses = [], tokens = 0, lastEmit = 0, EMIT_EVERY = 0.34, SPEED = 1;
-  function spawn(row, x, I, tok) {
-    pulses.push({ row: row, x: x, I: I, tok: tok || null, ev: nextEvent(row, x) });
-  }
-  function step(dt) {
-    var v = Math.max(120, W * 0.22) * SPEED;
-    lastEmit += dt;
-    if (lastEmit >= EMIT_EVERY) { lastEmit = 0; spawn(INPUT, L.padL - 30, 1, null); }
-    var born = [];
-    for (var p = 0; p < pulses.length; p++) {
-      var q = pulses[p];
-      if (q.dead) continue;
-      q.x += v * dt;
-      var ev = events[q.row];
-      while (!q.dead && q.ev < ev.length && q.x >= ev[q.ev].x) {
-        var e = ev[q.ev], m = e.m;
-        if (e.type === 'split') {
-          var tok = { m: m, input: q.row, I: q.I, done: false };
-          born.push([m.top, e.x, q.I / 2, tok], [m.top + 1, e.x, q.I / 2, tok]);
-          q.dead = true;
-        } else {
-          if (q.tok && !q.tok.done) {
-            q.tok.done = true;
-            var s = STATES[m.state];
-            var other = q.tok.input === m.top ? m.top + 1 : m.top;
-            if (q.tok.I * (1 - s) > 0.03) born.push([q.tok.input, e.x, q.tok.I * (1 - s), null]);
-            if (q.tok.I * s > 0.03) born.push([other, e.x, q.tok.I * s, null]);
-          }
-          q.dead = true;
-        }
-        q.ev++;
-      }
-      if (q.x > W - L.padR + 8) q.dead = true;
-    }
-    pulses = pulses.filter(function (q) { return !q.dead; });
-    born.forEach(function (b) { spawn(b[0], b[1], b[2], b[3]); });
-  }
-
-  var hover = -1;
-  function draw() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    var xEnd = W - L.padR + 8;
-
-    // waveguides: idle hairline, then power glow
-    for (var pass = 0; pass < 2; pass++) {
-      for (var i = 0; i < N; i++) {
-        for (var c = -1; c <= COLS; c++) {
-          var xa = c < 0 ? L.padL - 30 : L.padL + c * L.colW;
-          var xb = c < 0 ? L.padL : (c === COLS ? xEnd : L.padL + (c + 1) * L.colW);
-          if (c === COLS) xa = L.padL + COLS * L.colW;
-          var pw;
-          if (pass === 0) pw = null;
-          else if (c < 0) pw = i === INPUT ? 1 : 0;
-          else if (c === COLS) pw = outPower[i];
-          else {
-            var m = mziAt(i, xa + L.colW / 2);
-            pw = m ? null : segPower[c][i];
-            if (m) {
-              // split the column: in-segment uses entering power, arms use arm power, out uses exit power
-              drawRow(i, xa, m.c1, pass, segPower[c][i]);
-              drawRow(i, m.c1, m.c2, pass, armPower[m.k]);
-              var exit = (c + 1 < COLS) ? segPower[c + 1][i] : outPower[i];
-              drawRow(i, m.c2, xb, pass, exit);
-              continue;
-            }
-          }
-          drawRow(i, xa, xb, pass, pw);
-        }
-      }
-    }
-
-    // phase shifters (heaters) on upper arms
-    mzis.forEach(function (m) {
-      var phase = 1 - STATES[m.state];        // 0 = off (cross), 1 = π (bar)
-      var x = m.hx - m.hw / 2, y = m.hy - m.hh / 2;
-      ctx.lineWidth = 1;
-      ctx.fillStyle = 'rgba(15,33,49,' + (0.12 + 0.78 * phase).toFixed(3) + ')';
-      ctx.strokeStyle = m.k === hover ? C.beam : C.ink;
-      ctx.fillRect(x, y, m.hw, m.hh);
-      ctx.strokeRect(x + 0.5, y + 0.5, m.hw - 1, m.hh - 1);
-    });
-
-    // laser at the input
-    var ly = rowY(INPUT);
-    ctx.fillStyle = C.beam;
-    ctx.fillRect(L.padL - 44, ly - 5, 14, 10);
-    ctx.font = '500 11px Archivo, sans-serif';
-    ctx.fillStyle = C.graphite;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('Laser', L.padL - 44, ly - 10);
-    ctx.textBaseline = 'middle';
-
-    // detectors at outputs
-    ctx.textAlign = 'left';
-    for (var j = 0; j < N; j++) {
-      var y = rowY(j), p = outPower[j];
-      ctx.fillStyle = C.ink;
-      ctx.fillRect(xEnd, y - 6, 3, 12);
-      var bw = Math.max(0, (L.padR - 52) * p);
-      ctx.fillStyle = 'rgba(227,52,43,' + (p > 0.004 ? 0.85 : 0) + ')';
-      ctx.fillRect(xEnd + 7, y - 3, bw, 6);
-      ctx.fillStyle = C.graphite;
-      ctx.fillText(Math.round(p * 100) + '%', xEnd + 11 + Math.max(bw, 0), y + 0.5);
-    }
-
-    // pulses
-    ctx.save();
-    ctx.globalCompositeOperation = 'source-over';
-    for (var k = 0; k < pulses.length; k++) {
-      var q = pulses[k];
-      var tail = Math.max(14, L.colW * 0.22);
-      var x1 = q.x, x0 = Math.max(L.padL - 30, q.x - tail);
-      var grad = ctx.createLinearGradient(x0, 0, x1, 0);
-      grad.addColorStop(0, 'rgba(227,52,43,0)');
-      grad.addColorStop(1, 'rgba(227,52,43,' + Math.min(1, 0.25 + q.I).toFixed(3) + ')');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.5 + 2.2 * Math.sqrt(q.I);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      for (var t = 0; t <= 8; t++) {
-        var xx = x0 + (x1 - x0) * t / 8;
-        var yy = yAt(q.row, xx);
-        if (t === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
-      }
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, 0.3 + q.I).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(x1, yAt(q.row, x1), 1 + q.I, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawRow(i, xa, xb, pass, power) {
-    if (xb <= xa) return;
-    if (pass === 0) {
-      ctx.strokeStyle = C.trace; ctx.lineWidth = 1;
-    } else {
-      if (!power || power < 0.004) return;
-      ctx.strokeStyle = 'rgba(227,52,43,' + (0.18 + 0.5 * power).toFixed(3) + ')';
-      ctx.lineWidth = 1 + 1.6 * power;
-    }
-    ctx.beginPath();
-    var steps = Math.max(2, Math.ceil((xb - xa) / 3));
-    for (var s = 0; s <= steps; s++) {
-      var x = xa + (xb - xa) * s / steps;
-      var y = yAt(i, Math.min(x, xb - 0.001));
-      if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-
-  function placeButtons() {
-    if (!buttons.length) {
-      mzis.forEach(function (m) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'ps';
-        b.addEventListener('click', function () { toggle(m); });
-        b.addEventListener('mouseenter', function () { hover = m.k; if (!running) draw(); });
-        b.addEventListener('mouseleave', function () { hover = -1; if (!running) draw(); });
-        b.addEventListener('focus', function () { hover = m.k; if (!running) draw(); });
-        b.addEventListener('blur', function () { hover = -1; if (!running) draw(); });
-        stage.appendChild(b);
-        buttons.push(b);
-      });
-    }
-    mzis.forEach(function (m, idx) {
-      var b = buttons[idx];
-      b.style.left = m.hx + 'px';
-      b.style.top = m.hy + 'px';
-      label(m, b);
-    });
-  }
-  function label(m, b) {
-    b.setAttribute('aria-label', 'Phase shifter ' + (m.k + 1) + ', set to ' + STATE_NAMES[m.state] + '. Activate to change.');
-  }
-  function toggle(m) {
-    m.state = (m.state + 1) % 3;
-    label(m, buttons[m.k]);
-    computePower();
-    if (!running) draw();
-  }
-  document.getElementById('mesh-reset').addEventListener('click', function () {
-    resetStates();
-    mzis.forEach(function (m) { label(m, buttons[m.k]); });
-    computePower(); pulses = [];
-    if (!running) draw();
-  });
-
-  // Animation loop, only while visible
-  var running = false, visible = true, last = 0, raf = 0;
-  function frame(t) {
-    if (!running) return;
-    var dt = Math.min(0.05, (t - last) / 1000 || 0);
-    last = t;
-    step(dt); draw();
-    raf = requestAnimationFrame(frame);
-  }
-  function update() {
-    var should = visible && !document.hidden && !reduce.matches;
-    if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
-    if (!should && running) { running = false; cancelAnimationFrame(raf); draw(); }
-    if (!should) draw();
-  }
-  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; update(); }, { threshold: 0 }).observe(stage);
-  document.addEventListener('visibilitychange', update);
-  if (reduce.addEventListener) reduce.addEventListener('change', function () { pulses = []; update(); });
-
-  var rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () { pulses = []; layout(); if (!running) draw(); }, 80);
-  });
-
-  function init() { layout(); if (reduce.matches) { draw(); } update(); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(init); else init();
-
-  // test hook: advance the simulation without rAF
-  window.__mesh = { warm: function (sec) { for (var t = 0; t < sec; t += 1 / 60) step(1 / 60); draw(); } };
-})();
-</script>
 </body>
 </html>
