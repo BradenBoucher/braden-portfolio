@@ -134,20 +134,18 @@
     ctx.fillStyle = INK; ctx.fillRect(0, top - 5, W, 3);
   }
 
-  // ---- Window wiring ----
-  var dlg = document.getElementById("demo");
-  var opener = document.getElementById("open-demo");
-  if (!dlg || !opener || !dlg.showModal) return;
+  // ---- Wiring: plays while the window is on screen ----
   var canvas = document.getElementById("demo-canvas");
+  if (!canvas) return;
   var wrap = canvas.parentNode;
   var ctx = canvas.getContext("2d");
   var bPlay = document.getElementById("demo-play"), bTempo = document.getElementById("demo-tempo"), bRestart = document.getElementById("demo-restart");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var s = { t: -LEAD_IN, playing: !reduced, fast: false, last: 0 }, W = 0, H = 0, raf = 0;
+  var s = { t: reduced ? 20 : -LEAD_IN, playing: !reduced, fast: false, last: 0, visible: false }, W = 0, H = 0;
 
   function sizeCanvas() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = wrap.clientWidth; H = Math.round(Math.max(280, Math.min(420, W * 0.52)));
+    W = wrap.clientWidth; H = Math.round(Math.max(240, Math.min(340, W * 0.46)));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -162,26 +160,18 @@
   function tick(now) {
     var dt = s.last ? Math.min(now - s.last, 100) / 1000 : 0;
     s.last = now;
-    if (s.playing) {
+    if (s.playing && s.visible) {
       s.t += dt * (TEMPO_BPM * 4) / 60 * (s.fast ? 1 : 0.5);
       if (s.t > TOTAL_UNITS + TAIL) s.t = -LEAD_IN;
       draw(ctx, W, H, s.t);
     }
-    raf = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
-
-  opener.addEventListener("click", function () {
-    dlg.showModal();
-    s.t = reduced ? 20 : -LEAD_IN; s.playing = !reduced; s.last = 0;
-    labels(); sizeCanvas();
-    raf = requestAnimationFrame(tick);
-  });
-  dlg.addEventListener("close", stop);
-  document.getElementById("demo-close").addEventListener("click", function () { dlg.close(); });
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   bPlay.addEventListener("click", function () { s.playing = !s.playing; s.last = 0; labels(); });
   bTempo.addEventListener("click", function () { s.fast = !s.fast; labels(); });
   bRestart.addEventListener("click", function () { s.t = -LEAD_IN; s.playing = true; s.last = 0; labels(); });
-  window.addEventListener("resize", function () { if (dlg.open) sizeCanvas(); });
+  new IntersectionObserver(function (en) { s.visible = en[0].isIntersecting; s.last = 0; }, { threshold: 0.15 }).observe(wrap);
+  new ResizeObserver(sizeCanvas).observe(wrap);
+  labels(); sizeCanvas();
+  requestAnimationFrame(tick);
 })();

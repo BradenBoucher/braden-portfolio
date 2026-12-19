@@ -52,11 +52,11 @@ body {
 }
 .page {
   min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  gap: 40px;
-  padding: clamp(56px, 12vh, 104px) 20px clamp(20px, 5vh, 44px);
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(22px, 4vh, 34px);
+  padding: clamp(48px, 9vh, 88px) 16px calc(clamp(100px, 16vh, 140px) + env(safe-area-inset-bottom));
 }
-header { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+header { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 h1 {
   margin: 0;
   font-size: clamp(3rem, 11vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -0.01em;
@@ -73,65 +73,74 @@ h1 {
   margin: 0; padding: 14px 32px 10px; border-radius: 26px;
   font-size: clamp(1.125rem, 4.4vw, 1.625rem); line-height: 1.35; font-weight: 600;
 }
-nav {
+/* Dock: fixed at the bottom, drops away on scroll down, pops back on any scroll up. */
+.dock {
+  position: fixed; left: 50%; bottom: calc(clamp(10px, 2.4vh, 20px) + env(safe-area-inset-bottom)); z-index: 5;
   display: flex; align-items: flex-start; justify-content: center;
-  gap: clamp(8px, 3vw, 26px);
-  padding: clamp(14px, 3.5vw, 24px) clamp(14px, 4.5vw, 36px) clamp(10px, 2.5vw, 16px);
-  border-radius: clamp(24px, 6vw, 36px);
+  gap: clamp(4px, 2vw, 16px);
+  padding: clamp(8px, 2vw, 12px) clamp(10px, 3vw, 20px) clamp(6px, 1.6vw, 9px);
+  border-radius: clamp(18px, 4.5vw, 26px);
+  background: linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.16));
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25), 0 0 0 1px rgba(10,60,140,.22), 0 10px 26px rgba(0,40,100,.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  transform: translate(-50%, 0);
+  transition: transform .5s cubic-bezier(.2, 1.25, .4, 1), visibility 0s;
 }
-nav a {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  min-width: clamp(64px, 19vw, 104px);
+.dock.away {
+  transform: translate(-50%, calc(100% + 48px)); visibility: hidden;
+  transition: transform .32s cubic-bezier(.5, 0, .9, .4), visibility 0s .32s;
+}
+.dock a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: clamp(46px, 13.5vw, 68px);
   color: #0b2a55; text-decoration: none;
-  font-size: clamp(0.875rem, 3.4vw, 1.0625rem); font-weight: 600;
-  border-radius: 14px;
+  font-size: clamp(0.75rem, 3vw, 0.875rem); font-weight: 600;
+  border-radius: 12px;
 }
-nav img {
-  width: clamp(60px, 17vw, 92px); height: auto; aspect-ratio: 1; display: block;
+.dock img {
+  width: clamp(42px, 11.5vw, 60px); height: auto; aspect-ratio: 1; display: block;
   transition: transform .18s ease;
 }
-nav a:hover img { transform: translateY(-4px) scale(1.05); }
-nav a:active img { transform: scale(.96); }
-nav a:hover { color: #0a4fb0; }
-a:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { nav img { transition: none; } nav a:hover img, nav a:active img { transform: none; } }
+.dock a:hover img { transform: translateY(-3px) scale(1.06); }
+.dock a:active img { transform: scale(.96); }
+.dock a:hover { color: #0a4fb0; }
+a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .dock, .dock.away { transition: none; }
+  .dock img { transition: none; } .dock a:hover img, .dock a:active img { transform: none; }
+}
 
-/* ColorCoded demo launcher + popup window */
-.app-btn {
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 8px 22px 8px 10px; border-radius: 999px;
-  font: inherit; font-size: clamp(1rem, 3.8vw, 1.1875rem); font-weight: 600; color: #0b2a55;
-  cursor: pointer;
+/* Windows */
+.win {
+  width: min(720px, 100%); border-radius: 14px; overflow: hidden; color: #0b2a55;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(226,240,255,.86));
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(10,60,140,.4), 0 16px 40px rgba(0,40,100,.4);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-.app-btn img { width: 44px; height: 44px; border-radius: 11px; display: block; box-shadow: 0 2px 6px rgba(0,30,90,.35); }
-.app-btn:hover { color: #0a4fb0; }
-.app-btn:active { transform: translateY(1px); }
-dialog.win {
-  width: min(780px, calc(100vw - 24px)); max-height: calc(100svh - 24px);
-  padding: 0; border: 0; border-radius: 14px; overflow: hidden; color: #0b2a55;
-  background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(226,240,255,.92));
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(10,60,140,.55), 0 24px 70px rgba(0,30,90,.6);
-}
-dialog.win::backdrop { background: rgba(4,30,80,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.win.small { width: min(460px, 100%); }
 .win-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 8px 10px 8px 14px;
-  background: linear-gradient(180deg, #e9f4ff, #b9d8f7);
-  border-bottom: 1px solid rgba(10,60,140,.4);
+  padding: 7px 10px 7px 14px;
+  background: linear-gradient(180deg, #eef7ff, #bcdaf7);
+  border-bottom: 1px solid rgba(10,60,140,.35);
   font-size: 0.9375rem; font-weight: 700;
 }
-.win-x {
-  width: 46px; height: 24px; border-radius: 7px; border: 1px solid #5c0d0a; cursor: pointer; padding: 0;
-  background: linear-gradient(180deg, #ff9d8f 0%, #e5432f 48%, #c2220f 52%, #e8604a 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
-  color: #fff; font: 700 15px/1 "Hind", sans-serif; text-shadow: 0 1px 1px rgba(80,0,0,.6);
+.lights { display: flex; gap: 6px; }
+.lights i {
+  width: 15px; height: 15px; border-radius: 50%; display: block;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 0 0 1px rgba(0,0,0,.28);
 }
-.win-x:hover { filter: brightness(1.12); }
-.win-body { padding: 12px 12px 14px; }
+.lights i:nth-child(1) { background: radial-gradient(circle at 50% 30%, #ffe9a8, #e9a21d); }
+.lights i:nth-child(2) { background: radial-gradient(circle at 50% 30%, #c2f5a8, #3da324); }
+.lights i:nth-child(3) { background: radial-gradient(circle at 50% 30%, #ffc2b8, #d6351f); }
+.win-body { padding: 12px; }
 .win-stage { border: 3px solid #1b1b1f; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 #1b1b1f; background: #f4f6ff; }
 .win-stage canvas { display: block; width: 100%; }
 .win-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .win-row .ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+.win-note { margin: 10px 2px 0; font-size: 0.875rem; font-weight: 600; color: #35537f; }
 .btn {
   font: inherit; font-weight: 700; font-size: 0.9375rem; color: #fff; text-decoration: none; cursor: pointer;
   padding: 8px 18px; border-radius: 999px; border: 1px solid #0a3d8f;
@@ -141,7 +150,10 @@ dialog.win::backdrop { background: rgba(4,30,80,.45); -webkit-backdrop-filter: b
 }
 .btn.alt { color: #0b2a55; border-color: rgba(10,60,140,.5); text-shadow: none; background: linear-gradient(180deg, #fff, #cfe3f8); }
 .btn:hover { filter: brightness(1.06); }
-.win-note { margin: 10px 2px 0; font-size: 0.875rem; font-weight: 600; color: #35537f; }
+.card { display: flex; align-items: center; gap: 14px; margin: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.75); border: 1px solid rgba(10,60,140,.2); }
+.card img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 2px 6px rgba(0,30,90,.35); }
+.card p { margin: 0; flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.card .btn { flex: none; }
 </style>
 </head>
 <body>
@@ -150,34 +162,53 @@ dialog.win::backdrop { background: rgba(4,30,80,.45); -webkit-backdrop-filter: b
   <header>
     <h1>Braden Boucher</h1>
     <p class="what glass">Photonics and optical engineering<br>iOS and web development</p>
-    <button type="button" id="open-demo" class="app-btn glass"><img src="/images/icon-colorcoded.png" width="44" height="44" alt="">ColorCoded Music demo</button>
   </header>
-  <nav class="glass" aria-label="Contact">
-    <a href="https://www.linkedin.com/in/bradenboucher"><img src="/images/icon-linkedin.png" width="256" height="256" alt="">LinkedIn</a>
-    <a href="https://github.com/BradenBoucher"><img src="/images/icon-github.png" width="256" height="256" alt="">GitHub</a>
-    <a href="mailto:braden@chrisboucher.net"><img src="/images/icon-email.png" width="256" height="256" alt="">Email</a>
-    <a href="tel:+19787611851"><img src="/images/icon-phone.png" width="256" height="256" alt="">Phone</a>
-  </nav>
+
+  <section class="win" aria-labelledby="cc-title">
+    <div class="win-bar"><span id="cc-title">ColorCoded Music</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="win-body">
+      <div class="win-stage"><canvas id="demo-canvas" role="img" aria-label="Colored notes falling onto a piano keyboard, from the Play tab of the ColorCoded Music iOS app"></canvas></div>
+      <div class="win-row">
+        <div class="ctl">
+          <button type="button" id="demo-restart" class="btn alt" aria-label="Restart">&#8634;</button>
+          <button type="button" id="demo-play" class="btn alt" aria-pressed="true">Pause</button>
+          <button type="button" id="demo-tempo" class="btn alt" aria-pressed="false">Half tempo</button>
+        </div>
+        <a class="btn" href="https://color-coded.app" target="_blank" rel="noopener">Visit color-coded.app</a>
+      </div>
+      <p class="win-note">My iOS app. Play turns a scanned page of sheet music into falling notes in the same seven colors. This is the opening of Burgm&uuml;ller&rsquo;s Arabesque.</p>
+    </div>
+  </section>
+
+  <section class="win small" aria-labelledby="ph-title">
+    <div class="win-bar"><span id="ph-title">Photonica</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="card">
+      <img src="/images/icon-photonica.svg" width="64" height="64" alt="">
+      <p>A free photonics reference with a glossary, lab procedures and calculators.</p>
+      <a class="btn" href="https://photonica.io" target="_blank" rel="noopener">Open</a>
+    </div>
+  </section>
 </div>
 
-<dialog id="demo" class="win" aria-labelledby="demo-title">
-  <div class="win-bar">
-    <span id="demo-title">ColorCoded Music</span>
-    <button type="button" id="demo-close" class="win-x" aria-label="Close">&#x2715;</button>
-  </div>
-  <div class="win-body">
-    <div class="win-stage"><canvas id="demo-canvas" role="img" aria-label="Colored notes falling onto a piano keyboard, from the Play tab of the ColorCoded Music iOS app"></canvas></div>
-    <div class="win-row">
-      <div class="ctl">
-        <button type="button" id="demo-restart" class="btn alt" aria-label="Restart">&#8634;</button>
-        <button type="button" id="demo-play" class="btn alt" aria-pressed="true">Pause</button>
-        <button type="button" id="demo-tempo" class="btn alt" aria-pressed="false">Half tempo</button>
-      </div>
-      <a class="btn" href="https://color-coded.app" target="_blank" rel="noopener">Visit color-coded.app</a>
-    </div>
-    <p class="win-note">Play turns a scanned page of sheet music into falling notes in the same seven colors. This is the opening of Burgm&uuml;ller&rsquo;s Arabesque.</p>
-  </div>
-</dialog>
+<nav class="dock" id="dock" aria-label="Contact">
+  <a href="https://www.linkedin.com/in/bradenboucher"><img src="/images/icon-linkedin.png" width="256" height="256" alt="">LinkedIn</a>
+  <a href="https://github.com/BradenBoucher"><img src="/images/icon-github.png" width="256" height="256" alt="">GitHub</a>
+  <a href="mailto:braden@chrisboucher.net"><img src="/images/icon-email.png" width="256" height="256" alt="">Email</a>
+  <a href="tel:+19787611851"><img src="/images/icon-phone.png" width="256" height="256" alt="">Phone</a>
+</nav>
 <script src="/demo.js" defer></script>
+<script>
+(function () {
+  var dock = document.getElementById("dock"), last = window.pageYOffset, ticking = false;
+  function update() {
+    var y = Math.max(0, window.pageYOffset);
+    if (y <= 4 || y < last) dock.classList.remove("away");
+    else if (y > last && y > 40) dock.classList.add("away");
+    last = y; ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  dock.addEventListener("focusin", function () { dock.classList.remove("away"); });
+})();
+</script>
 </body>
 </html>
