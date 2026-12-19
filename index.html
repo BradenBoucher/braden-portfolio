@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Photonics and optical engineering. iOS and web development.">
 <meta name="twitter:image" content="https://www.bradenboucher.com/images/og.png">
 <meta name="theme-color" content="#0a56c8">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hind-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/images/bg-aero.jpg" as="image">
@@ -200,12 +200,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
 <nav class="dock" id="dock" aria-label="Contact">
   <a href="https://www.linkedin.com/in/bradenboucher" aria-label="LinkedIn" title="LinkedIn"><img src="/images/icon-linkedin.png" width="256" height="256" alt=""></a>
   <a href="https://github.com/BradenBoucher" aria-label="GitHub" title="GitHub"><img src="/images/icon-github.png" width="256" height="256" alt=""></a>
-  <a href="mailto:braden@chrisboucher.net" aria-label="Email" title="Email"><img src="/images/icon-email.png" width="256" height="256" alt=""></a>
-  <a href="tel:+19787611851" aria-label="Phone" title="Phone"><img src="/images/icon-phone.png" width="256" height="256" alt=""></a>
+  <a href="#email" data-c="email" aria-label="Email" title="Email"><img src="/images/icon-email.png" width="256" height="256" alt=""></a>
+  <a href="#phone" data-c="phone" aria-label="Phone" title="Phone"><img src="/images/icon-phone.png" width="256" height="256" alt=""></a>
   <span class="sep" id="dock-sep" hidden></span>
   <button type="button" id="dock-cc" data-app="cc" aria-label="Show ColorCoded Music" title="ColorCoded Music" hidden><img src="/images/icon-colorcoded.png" width="256" height="256" alt=""></button>
   <button type="button" id="dock-ph" data-app="ph" aria-label="Show Photonica" title="Photonica" hidden><img src="/images/icon-photonica.svg" width="128" height="128" alt=""></button>
 </nav>
+<script>
+// Email and phone are assembled on first touch, so they are not sitting in the page source for scrapers.
+(function () {
+  var parts = { email: ["mailto:braden", "@", "chrisboucher", ".net"], phone: ["tel:", "+1", "978", "761", "1851"] };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-c]"), function (a) {
+    function arm() { a.href = parts[a.dataset.c].join(""); }
+    ["pointerenter", "focus", "touchstart", "pointerdown"].forEach(function (ev) { a.addEventListener(ev, arm, { passive: true }); });
+    a.addEventListener("click", function (e) { if (a.getAttribute("href").charAt(0) === "#") { e.preventDefault(); arm(); window.location.href = a.href; } });
+  });
+})();
+</script>
 <script src="/demo.js" defer></script>
 <script>
 (function () {
