@@ -36,9 +36,8 @@
 @font-face { font-family: "Hind"; src: url("/fonts/hind-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
-/* iPhone Safari (iOS 26+) paints the strips behind the status bar and the address bar in one flat colour
-   that it takes from the page: the body colour, or a fixed layer touching that edge. A picture cannot go there.
-   So the top edge is the picture's sky blue and the bottom edge is its grass green, and the bars read as more sky and more grass. */
+/* Page colours behind the picture: sky blue for the top edge, grass green for everything the picture does not cover.
+   iPhone Safari tints its bars from these (see the notes on the wallpaper layers below). */
 :root { --sky: #0251d1; --grass: #73a22a; --wp-h: 100vh; }
 @supports (height: 100lvh) { :root { --wp-h: 100lvh; } }
 html { background-color: var(--grass); overscroll-behavior: none; }
@@ -53,7 +52,7 @@ body {
 /* The picture is a real <img> on fixed layers: phones repaint a fixed <img> reliably when the page
    height changes (closing a window), where a CSS background on a fixed layer can drop out.
    It is one picture shown through two stacked layers, an upper half backed by sky blue and a lower half backed
-   by grass green, so whichever fixed layer Safari reads at an edge gives the right colour. It bleeds 80px past the
+   by grass green (no colour on iPhone, see below). It bleeds 80px past the
    top and bottom and is sized from the largest viewport, so toolbars collapsing never move or rescale it. */
 .wp { position: fixed; left: 0; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
 .wp-top { top: -80px; height: calc(var(--wp-h) / 2 + 81px); background-color: var(--sky); }
@@ -64,15 +63,22 @@ body {
   object-fit: cover; object-position: center calc(100% - 80px);
 }
 .wp-bot img { top: calc(var(--wp-h) / -2 - 80px); }
-/* Phones only: short fades pinned to the top and bottom of the screen, above the page content and below the dock,
-   so the picture and anything scrolling past dissolve into the bar colours. Taps pass straight through them. */
-.edge { display: none; }
+/* iPhone Safari turns a bar into a solid slab when a coloured layer is pinned to that edge, and leaves it as clear
+   glass over the page otherwise. Top: a pinned sky-blue fade, so the status bar is sky and content dissolves into it.
+   Bottom: nothing pinned, so the address bar stays glass. Pinned layers are not drawn under that glass, so on iPhone
+   a copy of the picture also sits in the page itself, lined up with the pinned one at the top of the page. */
+.edge, .wp-flow { display: none; }
 @media (pointer: coarse) {
-  .edge { display: block; position: fixed; left: 0; width: 100%; height: 44px; z-index: 4; pointer-events: none; }
-  .edge-top { top: 0; background-color: var(--sky);
+  .edge { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 44px; z-index: 4; pointer-events: none;
+    background-color: var(--sky);
     -webkit-mask-image: linear-gradient(to bottom, #000 8px, transparent); mask-image: linear-gradient(to bottom, #000 8px, transparent); }
-  .edge-bot { bottom: 0; background-color: var(--grass);
-    -webkit-mask-image: linear-gradient(to top, #000 8px, transparent); mask-image: linear-gradient(to top, #000 8px, transparent); }
+}
+@supports (-webkit-touch-callout: none) {
+  .wp-bot { background-color: transparent; }
+  .wp-flow { display: block; position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--wp-h) + 80px);
+    z-index: 0; pointer-events: none; overflow: hidden; }
+  .wp-flow img { position: absolute; left: 0; top: -80px; display: block; width: 100%; height: calc(var(--wp-h) + 160px);
+    object-fit: cover; object-position: center calc(100% - 80px); }
 }
 .page {
   position: relative; z-index: 1; /* above the wallpaper layers, which sit at 0 so the body colour stays behind them */
@@ -189,10 +195,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
 </style>
 </head>
 <body>
+<div class="wp-flow" aria-hidden="true"><img src="/images/bg-aero.jpg" alt="" width="1800" height="1182" decoding="async"></div>
 <div class="wp wp-top" aria-hidden="true"><img src="/images/bg-aero.jpg" alt="" width="1800" height="1182" decoding="async" fetchpriority="high"></div>
 <div class="wp wp-bot" aria-hidden="true"><img src="/images/bg-aero.jpg" alt="" width="1800" height="1182" decoding="async"></div>
-<div class="edge edge-top" aria-hidden="true"></div>
-<div class="edge edge-bot" aria-hidden="true"></div>
+<div class="edge" aria-hidden="true"></div>
 <div class="page">
   <header>
     <h1>Braden Boucher</h1>
