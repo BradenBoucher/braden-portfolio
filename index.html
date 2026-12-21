@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Braden Boucher</title>
 <meta name="description" content="Braden Boucher. Photonics and optical engineering.">
 <meta property="og:title" content="Braden Boucher">
@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Braden Boucher">
 <meta name="twitter:description" content="Photonics and optical engineering.">
 <meta name="twitter:image" content="https://www.bradenboucher.com/images/og.png">
-<meta name="theme-color" content="#0a56c8">
+<meta name="theme-color" content="#013485">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hind-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,22 +36,28 @@
 @font-face { font-family: "Hind"; src: url("/fonts/hind-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: #2f86e6; overscroll-behavior: none; }
+/* Backstop for overscroll and toolbar gaps: same colours as the picture's sky and grass edges, never flat blue. */
+html { background: linear-gradient(#013485 0 50%, #63960f 50% 100%); overscroll-behavior: none; }
 html, body { height: 100%; }
 body {
   margin: 0;
   font-family: "Hind", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   color: #0b2a55;
-  background: #2f86e6;
+  background: transparent;
   -webkit-font-smoothing: antialiased;
 }
-/* Wallpaper sits on its own fixed layer so it always fills the screen,
-   including on phones where background-attachment: fixed is unreliable. */
+/* The picture is a real <img> on a fixed layer: phones repaint a fixed <img> reliably when the page
+   height changes (closing a window), where a CSS background on a fixed layer can drop out.
+   It bleeds 80px past the top and bottom; the colours behind it match the picture's sky and grass. */
 .wallpaper {
-  position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none;
-  width: 100%; height: 100vh; height: 100lvh; /* largest viewport size, so phone toolbars collapsing never resize it */
-  background: #2f86e6 url("/images/bg-aero.jpg") center bottom / cover no-repeat;
-  transform: translateZ(0); /* own layer: never repainted or shifted while the page scrolls */
+  position: fixed; left: 0; top: -80px; z-index: -1; pointer-events: none;
+  width: 100%; height: calc(100vh + 160px); height: calc(100lvh + 160px);
+  background: linear-gradient(#013485 0 50%, #63960f 50% 100%);
+  overflow: hidden;
+}
+.wallpaper img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center calc(100% - 80px);
 }
 .page {
   min-height: 100vh; min-height: 100svh;
@@ -167,7 +173,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0a4fb0; outline-offs
 </style>
 </head>
 <body>
-<div class="wallpaper" aria-hidden="true"></div>
+<div class="wallpaper" aria-hidden="true"><img src="/images/bg-aero.jpg" alt="" width="1800" height="1182" decoding="async" fetchpriority="high"></div>
 <div class="page">
   <header>
     <h1>Braden Boucher</h1>
