@@ -63,10 +63,11 @@ body {
   object-fit: cover; object-position: center calc(100% - 80px);
 }
 .wp-bot img { top: calc(var(--wp-h) / -2 - 80px); }
-/* iPhone Safari turns a bar into a solid slab when a coloured layer is pinned to that edge, and leaves it as clear
-   glass over the page otherwise. Top: a pinned sky-blue fade, so the status bar is sky and content dissolves into it.
-   Bottom: nothing pinned, so the address bar stays glass. Pinned layers are not drawn under that glass, so on iPhone
-   a copy of the picture also sits in the page itself, lined up with the pinned one at the top of the page. */
+/* iPhone Safari colours each bar from a pinned full-width layer at that edge of the screen, and shows the page
+   through the bar when there is none. Top: a pinned sky-blue fade, so the status bar is sky and content dissolves
+   into it. Bottom: nothing pinned at the edge (see below), so the address bar stays glass. Pinned layers are not
+   drawn under that glass, so on iPhone a copy of the picture also sits in the page itself, lined up with the
+   pinned one at the top of the page. */
 .edge, .wp-flow { display: none; }
 @media (pointer: coarse) {
   .edge { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 44px; z-index: 4; pointer-events: none;
@@ -74,7 +75,11 @@ body {
     -webkit-mask-image: linear-gradient(to bottom, #000 8px, transparent); mask-image: linear-gradient(to bottom, #000 8px, transparent); }
 }
 @supports (-webkit-touch-callout: none) {
-  .wp-bot { background-color: transparent; }
+  /* Safari turns its bottom bar solid when a pinned full-width layer sits at the bottom edge of the screen, and
+     leaves it as glass over the page when none does. So the pinned picture stops 16px short of that edge and
+     fades out over its last 48px; the in-page copy below it carries on to the edge and under the glass. */
+  .wp-bot { background-color: transparent; height: auto; bottom: 16px;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 48px); mask-image: linear-gradient(to top, transparent, #000 48px); }
   .wp-flow { display: block; position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--wp-h) + 80px);
     z-index: 0; pointer-events: none; overflow: hidden; }
   .wp-flow img { position: absolute; left: 0; top: -80px; display: block; width: 100%; height: calc(var(--wp-h) + 160px);
